@@ -1,0 +1,50 @@
+[project]
+name = "rofl"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "lazylife7157", email = "lazylife7157@gmail.com" }
+]
+dependencies = [
+  "aiohttp>=3.12.6",
+  "flet==0.28.3",
+  "pystray>=0.19.5",
+]
+
+[tool.flet]
+# org name in reverse domain name notation, e.g. "com.mycompany".
+# Combined with project.name to build bundle ID for iOS and Android apps
+org = "io.lazylife"
+
+# project display name that is used as an app title on Android and iOS home screens,
+# shown in window titles and about app dialogs on desktop.
+product = "rofl"
+
+# company name to display in about app dialogs
+company = "lazylife"
+
+# copyright text to display in about app dialogs
+copyright = "Copyright (C) 2025 by Lazylife"
+
+[tool.flet.app]
+path = "src"
+
+[tool.uv]
+dev-dependencies = [
+    "flet[all]==0.28.3",
+    "pyinstaller>=6.13.0",
+    "ruff>=0.11.12",
+]
+
+[tool.ruff.lint]
+extend-select = [
+    "I"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+flet = {extras = ["all"], version = "0.28.3"}
